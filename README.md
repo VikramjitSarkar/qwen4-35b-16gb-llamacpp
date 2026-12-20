@@ -33,7 +33,13 @@ You need a 16 GB NVIDIA card, 32 GB of RAM and about 40 GB of free disk space.
 hf download unsloth/Qwen4-35B-A3B-GGUF --include "UD-Q4_K_M/*" --local-dir .
 ```
 
-**2. Make the small MTP file (1.04 GB, about 12 seconds)**
+**2. Get the small MTP file (1.04 GB).** Download it:
+
+```bash
+hf download bikramjitsarkar/Qwen4-35B-A3B-Vikram-MTP-16GB-GGUF Vikram-MTP.gguf --local-dir .
+```
+
+Or make the same kind of file yourself in about 12 seconds:
 
 ```bash
 hf download unsloth/Qwen4-35B-A3B-GGUF MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf --local-dir .
@@ -87,7 +93,7 @@ Every gigabyte the helper does not use can hold more experts. This test gives ea
 
 The smaller file guesses almost as well, and the freed memory makes it 6% faster on code and 12% faster on chat than Unsloth's smallest MTP file.
 
-**Please read this about the "built in" row.** Every Unsloth quant already has an MTP layer inside, and Unsloth replaced that layer with a better one on 7 December 2026. My main model file was almost certainly downloaded before that: its built-in layer got only 46% of its guesses accepted, while the updated separate files got over 80%. So that row shows the **old** layer. I have not tested the updated built-in layer on this card yet, and it may be much closer. If your download is new, try it first without `-md`, then with this file, and keep the faster one.
+**Please read this about the "built in" row.** Every Unsloth quant already has an MTP layer inside, and Unsloth replaced that layer with a better one on 7 December 2026. I checked my model file: it was the version from before that update. Its built-in layer got only 46% of its guesses accepted, while the updated separate files got over 80%. So that row shows the **old** layer. I am testing the updated built-in layer now and will add the result here. It may be much closer. If your download is new, try it first without `-md`, then with this file, and keep the faster one.
 
 Raw data: [results](results). Run the same test on your card:
 

@@ -22,4 +22,4 @@ Median of 3 runs, 1000 tokens each, 4 draft tokens, 16K context.
 | Unsloth Q4_K (1.58 GB) | 5120 | 154.2 | 95.7 | 82% / 36% | 15519 |
 | Vikram-MTP (1.03 GB) | 5632 | 162.8 | 107.5 | 80% / 38% | 15688 |
 
-Note: the "Built into UD-Q4_K_M" row almost certainly used the old MTP layer, from before Unsloth's update of 7 December 2026. See the README.
+Note: the "Built into UD-Q4_K_M" row used the old MTP layer, from before Unsloth's update of 7 December 2026. See the README.

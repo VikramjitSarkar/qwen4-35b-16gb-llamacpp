@@ -65,7 +65,7 @@ On Windows, the files in [run](run) do steps 2 to 4 with a double-click. Put the
 
 ## If it suddenly gets slow
 
-If the speed suddenly falls to 70 tokens/s or lower, the graphics memory is full. Lower `--moe-cache-mib` by 512 and start again. On my card, 5632 gave 162 to 176 and 6144 gave 70. Browsers, games and screen recorders use the same memory.
+If the speed suddenly falls to 70 tokens/s or lower, the graphics memory is full. Lower `--moe-cache-mib` by 512 and start again. On my card, 5632 gave 162 to 176. One step more, 6144, gave 70 in one test and 155 in another. Browsers, games and screen recorders use the same memory.
 
 ## What the settings do
 
@@ -81,19 +81,25 @@ If the speed suddenly falls to 70 tokens/s or lower, the graphics memory is full
 
 ## Why make the MTP file smaller?
 
-Every gigabyte the helper does not use can hold more experts. This test gives each MTP option the biggest expert cache that still fits. Median of 3 runs, 1,000 tokens, 4 draft tokens, 16K context.
+Every gigabyte the helper does not use can hold more experts. This test gives each MTP option the biggest expert cache that still fits. Tested again on 21 December 2026 with the updated model file. Median of 5 runs, 1,000 tokens, 4 draft tokens, 16K context.
 
 | MTP source | Expert cache | Code tok/s | Chat tok/s | Guesses accepted (code / chat) | VRAM |
 |---|---|---|---|---|---|
-| No MTP | 6.5 GB | 87.5 | 87.6 | – | 15.4 GB |
-| Built into my UD-Q4_K_M copy (old MTP layer, see below) | 5.5 GB | 107.2 | 86.3 | 46% / 30% | 15.1 GB |
-| Unsloth Q8_0 file (2.01 GB) | 4.5 GB | 151.7 | 98.5 | 83% / 39% | 15.2 GB |
-| Unsloth Q4_K file (1.58 GB) | 5.0 GB | 154.2 | 95.7 | 82% / 36% | 15.2 GB |
-| **Vikram-MTP (1.04 GB)** | **5.5 GB** | **162.8** | **107.5** | 80% / 38% | 15.3 GB |
+| No MTP | 6.5 GB | 86.7 | 88.2 | – | 15.0 GB |
+| **Built into UD-Q4_K_M** (updated 7 Dec, no extra file) | 6.0 GB | **164.7** | **104.5** | 84% / 38% | 15.2 GB |
+| Unsloth Q8_0 file (2.01 GB) | 4.5 GB | 152.6 | 97.6 | 84% / 39% | 15.1 GB |
+| Unsloth Q4_K file (1.58 GB) | 5.0 GB | 155.3 | 98.5 | 81% / 38% | 15.1 GB |
+| **Vikram-MTP (1.04 GB)** | 5.5 GB | **167.9** | **107.3** | 81% / 38% | 15.3 GB |
 
-The smaller file guesses almost as well, and the freed memory makes it 6% faster on code and 12% faster on chat than Unsloth's smallest MTP file.
+**What this shows**
 
-**Please read this about the "built in" row.** Every Unsloth quant already has an MTP layer inside, and Unsloth replaced that layer with a better one on 7 December 2026. I checked my model file: it was the version from before that update. Its built-in layer got only 46% of its guesses accepted, while the updated separate files got over 80%. So that row shows the **old** layer. I am testing the updated built-in layer now and will add the result here. It may be much closer. If your download is new, try it first without `-md`, then with this file, and keep the faster one.
+- **Vikram-MTP and the updated built-in MTP are about equally fast.** The 2 to 3% between them is smaller than the normal difference from run to run.
+- **Vikram-MTP is about 8 to 9% faster than the best of Unsloth's separate MTP files here,** because the smaller file leaves room for a bigger expert cache.
+
+**Which one should you use?**
+
+- **You downloaded the model after 7 December 2026:** you don't need an extra file. Leave out `-md Vikram-MTP.gguf` and set `--moe-cache-mib 6144` for the fastest result.
+- **You have an older download:** the MTP layer inside it is much slower. It gave 107 tokens/s on 13 December. Use Vikram-MTP, or update your model with [Unsloth's script](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/MTP), which downloads only about 0.6 GB for UD-Q4_K_M.
 
 Raw data: [results](results). Run the same test on your card:
 
@@ -103,7 +109,7 @@ python bench/test_mtp_sources.py --model-dir . --llama <folder with llama-server
 
 ## Good to know
 
-- One PC, short prompts and 3 runs per setting. Your numbers will be different.
+- One PC, short prompts and 3 to 5 runs per setting. Your numbers will be different.
 - The main model checks every guess, so the helper changes the speed and not the quality level of the answers.
 - Vikram-MTP is Unsloth's MTP file made smaller. I did not train it.
 

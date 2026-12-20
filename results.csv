@@ -1,0 +1,15 @@
+date,gpu,llama_cpp,setup,prompt,context,draft_tokens,tok_s,source
+2026-12-12,RTX 4080 SUPER,b13043,plain,short code,16384,0,63.5,uncut recording
+2026-12-12,RTX 4080 SUPER,b13043,MTP Vikram-MTP + ncmoe 32 + cache 4608 + cpu-share 0.5,short code,16384,4,155.2,uncut recording
+2026-12-07,RTX 4080 SUPER,b13043,fit on + MTP,code,65536,2,81.5,test log
+2026-12-07,RTX 4080 SUPER,b13043,MTP + ncmoe 32 + cache 4608,code,16384,2,104.7,recording
+2026-12-07,RTX 4080 SUPER,b13043,MTP + ncmoe 32 + cache 4608,chat,16384,2,95.3,recording
+2026-12-07,RTX 4080 SUPER,b13043,MTP + ncmoe 22 (GPU full),code,65536,2,33.4,test log
+2026-12-11,RTX 4080 SUPER,b13043,128K setup,55K session,131072,4,70.3,test log
+2026-12-11,RTX 4080 SUPER,b13043,128K setup,55K session,131072,2,81.5,test log
+2026-12-13,RTX 4080 SUPER,b13043,MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,164.0,uncut recording
+2026-12-13,RTX 4080 SUPER,b13043,MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,162.9,uncut recording
+2026-12-13,RTX 4080 SUPER,b13043,MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,164.6,uncut recording
+2026-12-13,RTX 4080 SUPER,b13043,llama-server warm + MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,170.5,uncut recording (15 fps)
+2026-12-13,RTX 4080 SUPER,b13043,llama-server warm + MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,167.5,uncut recording (30 fps)
+2026-12-13,RTX 4080 SUPER,b13043,llama-server warm + MTP Vikram-MTP + ncmoe 32 + cache 5632 + cpu-share 0.5,short code,16384,4,175.9,screenshot no recorder

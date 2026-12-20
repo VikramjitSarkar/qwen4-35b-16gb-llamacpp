@@ -1,0 +1,22 @@
+{
+ "q8": {
+  "path": "mtp-Qwen4-35B-A3B-Q8_0-NEW1207.gguf",
+  "bytes": 2006805984,
+  "sha256": "09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6",
+  "matches_huggingface": true
+ },
+ "q4": {
+  "path": "mtp-Qwen4-35B-A3B-Q4_K.gguf",
+  "bytes": 1578429920,
+  "sha256": "7f8c0bb48b83d2cb25bc97d1106c6d751a8be588ef8dd4a109b18b15e86e33aa",
+  "matches_huggingface": true
+ },
+ "vikram": {
+  "path": "Vikram-MTP.gguf",
+  "bytes": 1043260896,
+  "sha256": "f18cbdac6df7bf2a89296a3ff508874dab31a2be9ec2c420a6eb4a7247f79c5f"
+ },
+ "llama_cpp": "version: 1.1.1-dev (build 13043, commit 6606b17dd)",
+ "gpu": "NVIDIA GeForce RTX 4080 SUPER, 621.47",
+ "vram_used_before_mib": 1317
+}

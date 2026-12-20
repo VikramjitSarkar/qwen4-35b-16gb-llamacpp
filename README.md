@@ -4,6 +4,8 @@
 
 That number is for writing code, with a 16K context, after one warm-up request. Normal chat is slower, at about 95 to 107. Every command, the raw results and the test script are here, so you can check it on your own card.
 
+![63.5 to 175.9 tokens per second, step by step](images/speed_chart.png)
+
 ![175.9 tokens/s with the server log](images/4_server_175.9_recorder_off.png)
 
 ## Results

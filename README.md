@@ -1,6 +1,6 @@
 # Vikram-MTP
 
-**Faster AI on one 16 GB graphics card.**
+**Faster AI on the PC you already own.**
 
 Vikram-MTP is my 1 GB helper file. It guesses the next words and the main model checks every guess, so the text comes out faster. It works with [V AI](https://huggingface.co/bikramjitsarkar/V-AI-35B-A3B-GGUF), my coding model, and with its base model. The tests on this page use the base model.
 
@@ -33,7 +33,7 @@ RTX 4080 SUPER 16 GB, Core Ultra 7 265KF, 32 GB DDR5-4800, Windows 11, llama.cpp
 
 ## How to run it
 
-You need a 16 GB NVIDIA card, 32 GB of RAM and about 40 GB of free disk space.
+Use the computer you have. The settings below are from my PC, so change them freely for yours. The model takes about 40 GB of disk space.
 
 **1. Download the model**
 
